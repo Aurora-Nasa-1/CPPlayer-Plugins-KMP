@@ -5,18 +5,33 @@ CPPlayer KMP（Kotlin Multiplatform）专用插件市场与分发仓库。
 ## 概述
 本仓库专为遵循 `kmp-sdk-v1` 契约规范的新一代 CPPlayer 音源插件及歌词插件提供索引清单与分发支持。
 
-- 目录清单地址: `https://raw.githubusercontent.com/Aurora-Nasa-1/CPPlayer-Plugins-KMP/main/index.json`
+- v2 目录: `https://raw.githubusercontent.com/Aurora-Nasa-1/CPPlayer-Plugins-KMP/main/v2/index.json`
+- v1 目录（旧客户端）: `https://raw.githubusercontent.com/Aurora-Nasa-1/CPPlayer-Plugins-KMP/main/index.json`
 - 规范文档参考: [CPPlayer-KMP 仓库文档](https://github.com/Aurora-Nasa-1/CPPlayer-KMP)
 
-旧版本客户端继续使用 `CPPlayer-Plugins`（网易云 1.1.1）；本仓库只服务新版本客户端。
+v2 支持一个插件多版本、通道、撤回/停用和按宿主能力选择安装包。`v2/index.json` 由
+CPPlayer-KMP 的发布脚本生成，不要手改。
 
-发布前运行：
+旧版本客户端继续使用 `CPPlayer-Plugins`（网易云 1.1.1）；本仓库的 v1 目录只做兼容投影。
+
+## 本地发布
+
+在 CPPlayer-KMP 工作区运行：
+
+```powershell
+pwsh -File scripts/publish-plugin.ps1 -Config <插件目录>/publish.json -Publish
+```
+
+脚本会打包、更新 `v2/index.json` 与 v1 投影、可选创建 GitHub Release 并推送目录。
+详细参数见 `node scripts/publish-plugin.mjs --help`。
+
+发布前也可以单独运行：
 
 ```text
 python scripts/validate_catalog.py --verify-packages
 ```
 
-目录中的 `version`、`apiVersion`、`minHostApiVersion`、`runtime` 必须与包内
+v1 目录中的 `version`、`apiVersion`、`minHostApiVersion`、`runtime` 必须与包内
 `manifest.json` 完全一致；缺省字段按 `1` 处理。
 
 ## Windows 原生构建（GraalVM Native Image）

@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/validate_catalog.py
+      - run: python scripts/validate_catalog.py v2/index.json
       - name: Verify published packages without executing them
         if: github.event_name != 'pull_request'
         run: python scripts/validate_catalog.py --verify-packages

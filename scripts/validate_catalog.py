@@ -80,7 +80,7 @@ def validate_catalog(data):
             require(arch in ("any", "x64", "arm64", "armv7"), "Invalid arch")
             require((platform, arch) not in targets, "Duplicate target artifact")
             targets.add((platform, arch))
-            runtimes = ("http", "jni", "native", "binary") if p["kind"] == "provider" else ("rhino-js",)
+            runtimes = ("http", "jni", "native", "binary", "js", "script") if p["kind"] == "provider" else ("rhino-js",)
             require(a["runtime"] in runtimes, "Invalid runtime")
             if a["runtime"] in ("jni", "native", "binary"):
                 require(platform != "any" and arch != "any", "Native artifact needs an exact target")
@@ -149,11 +149,109 @@ def verify_archive(plugin, artifact, payload):
             if m["type"] == "http":
                 url = urllib.parse.urlsplit(m["entryPoint"])
                 require(url.scheme in ("http", "https") and url.hostname and not url.username, "Invalid HTTP entry")
+            elif m["type"] in ("js", "script"):
+                safe_path(m["entryPoint"])
+                require(m["entryPoint"] in archive.namelist(), "Missing script entry")
             else:
                 safe_path(m["entryPoint"])
                 abi = {"x64": "x86_64", "arm64": "arm64-v8a", "armv7": "armeabi-v7a"}[artifact["arch"]]
                 paths = (m["entryPoint"], f"lib/{abi}/{m['entryPoint']}")
                 require(any(path in archive.namelist() and not archive.getinfo(path).is_dir() for path in paths), "Missing native entry")
+
+
+ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9._-]{0,127}")
+V2_PLATFORMS = {"any", "windows", "linux", "macos", "android", "web"}
+V2_ARCHES = {"any", "x64", "arm64", "armv7", "x86", "wasm32"}
+V2_RUNTIMES = {"js", "script", "native", "jni", "rhino-js"}
+V2_NATIVE_EXPORTS = {"jni", "c-abi-v1"}
+
+
+def positive_int(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def semver_tuple(value):
+    match = SEMVER.fullmatch(value)
+    return tuple(int(match.group(index)) for index in (1, 2, 3))
+
+
+def validate_catalog_v2(data):
+    require(data.get("schemaVersion") == 2, "Unsupported v2 schemaVersion")
+    repository = data.get("repository") or {}
+    require(bool(ID_PATTERN.fullmatch(str(repository.get("id", "")))), "Invalid v2 repository id")
+    require(isinstance(repository.get("name"), str) and repository["name"].strip(), "Invalid v2 repository name")
+    plugins = data.get("plugins")
+    require(isinstance(plugins, list) and len(plugins) <= 2000, "Invalid v2 plugin list")
+    seen = set()
+    for p in plugins:
+        key = f"{p.get('kind')}:{p.get('id')}"
+        require(key not in seen, f"Duplicate v2 plugin: {key}")
+        seen.add(key)
+        require(p.get("kind") in ("provider", "lyrics"), f"Invalid v2 kind: {key}")
+        require(bool(ID_PATTERN.fullmatch(str(p.get("id", "")))), f"Invalid v2 plugin id: {key}")
+        require(bool(ID_PATTERN.fullmatch(str(p.get("publisher", "")))), f"Invalid v2 publisher: {key}")
+        require(isinstance(p.get("name"), str) and p["name"].strip(), f"Invalid v2 plugin name: {key}")
+        require(p.get("status", "active") in ("active", "retired"), f"Invalid v2 plugin status: {key}")
+        releases = p.get("releases")
+        require(isinstance(releases, list) and 1 <= len(releases) <= 50, f"Invalid v2 releases: {key}")
+        versions = set()
+        for release in releases:
+            require(isinstance(release.get("version"), str) and SEMVER.fullmatch(release["version"]),
+                    f"Invalid v2 version: {key}")
+            require(release["version"] not in versions, f"Duplicate v2 release: {key} {release['version']}")
+            versions.add(release["version"])
+            require(release.get("channel") in ("stable", "beta", "nightly"),
+                    f"Invalid v2 channel: {key} {release['version']}")
+            require(release.get("status") in ("active", "deprecated", "yanked", "revoked"),
+                    f"Invalid v2 status: {key} {release['version']}")
+            if p["kind"] == "lyrics":
+                require(positive_int(release.get("versionCode")),
+                        f"Lyrics release needs versionCode: {key} {release['version']}")
+            requires = release.get("requires") or {}
+            require(isinstance(requires.get("contract"), str) and requires["contract"].strip(),
+                    f"Invalid v2 contract: {key} {release['version']}")
+            host_api = requires.get("hostApi") or {}
+            require(positive_int(host_api.get("min", 1)), f"Invalid v2 host API: {key}")
+            if host_api.get("max") is not None:
+                require(positive_int(host_api["max"]) and host_api["max"] >= host_api.get("min", 1),
+                        f"Invalid v2 host API range: {key}")
+            require(positive_int(requires.get("apiVersion", 1)), f"Invalid v2 apiVersion: {key}")
+            app = requires.get("app")
+            if app is not None:
+                for bound in ("min", "max"):
+                    if app.get(bound) is not None:
+                        require(SEMVER.fullmatch(app[bound]), f"Invalid v2 app range: {key}")
+                if app.get("min") and app.get("max"):
+                    require(semver_tuple(app["min"]) <= semver_tuple(app["max"]),
+                            f"Invalid v2 app range order: {key}")
+            require(isinstance(requires.get("features", []), list), f"Invalid v2 features: {key}")
+            artifacts = release.get("artifacts")
+            require(isinstance(artifacts, list) and 1 <= len(artifacts) <= 32,
+                    f"Invalid v2 artifacts: {key} {release['version']}")
+            targets = set()
+            for artifact in artifacts:
+                target = artifact.get("target") or {}
+                platform, arch = target.get("platform"), target.get("arch", "any")
+                require(platform in V2_PLATFORMS and arch in V2_ARCHES,
+                        f"Invalid v2 target: {key} {release['version']}")
+                runtime = artifact.get("runtime")
+                require(runtime in V2_RUNTIMES, f"Invalid v2 runtime: {key}")
+                priority = artifact.get("priority", 0)
+                require(isinstance(priority, int) and not isinstance(priority, bool) and 0 <= priority <= 1000,
+                        f"Invalid v2 priority: {key}")
+                if runtime in ("native", "jni"):
+                    require(platform != "any" and arch != "any", f"Native v2 artifact needs exact target: {key}")
+                    exports = artifact.get("nativeExports") or []
+                    require(isinstance(exports, list) and exports and set(exports) <= V2_NATIVE_EXPORTS,
+                            f"Invalid v2 nativeExports: {key}")
+                identity = (platform, arch, priority)
+                require(identity not in targets, f"Duplicate v2 target/priority: {key}")
+                targets.add(identity)
+                https_url(artifact.get("url", ""))
+                if artifact.get("sha256") is not None:
+                    require(re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"]),
+                            f"Invalid v2 SHA-256: {key}")
+    return plugins
 
 
 def main():
@@ -162,8 +260,14 @@ def main():
     parser.add_argument("--verify-packages", action="store_true")
     args = parser.parse_args()
     payload = args.catalog.read_bytes()
+    require(len(payload) <= 16 * 1024 * 1024, "Catalog too large")
+    data = json.loads(payload.decode("utf-8"))
+    if data.get("schemaVersion") == 2:
+        plugins = validate_catalog_v2(data)
+        print(f"Validated v2 catalog with {len(plugins)} plugin(s)")
+        return
     require(len(payload) <= 5 * 1024 * 1024, "Catalog too large")
-    plugins = validate_catalog(json.loads(payload.decode("utf-8")))
+    plugins = validate_catalog(data)
     downloaded = {}
     for plugin in plugins:
         for artifact in plugin["artifacts"]:

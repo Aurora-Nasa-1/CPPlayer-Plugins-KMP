@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 2,
+  "repository": {
+    "id": "io.github.aurora-nasa-1.cp-player",
+    "name": "CPPlayer Official Plugins (KMP)"
+  },
+  "plugins": [
+    {
+      "id": "netease-cloudmusic-rs",
+      "publisher": "aurora-nasa-1",
+      "kind": "provider",
+      "name": "NeteaseCloudMusicApi-RS",
+      "description": "基于 KMP SDK v1 重构的网易云原生音源，支持动态搜索与发布、私人 FM 模式、动态音质与 Native 会话。",
+      "homepage": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti",
+      "releases": [
+        {
+          "version": "1.3.7",
+          "channel": "stable",
+          "status": "active",
+          "changelog": "v1.3.7：HTTP 客户端启用 HTTP/2 与 gzip/deflate 压缩并优化连接池与 TCP keepalive；新增跨会话按设备共享的 XEAPI 公钥缓存与 RSA 公钥解析缓存；Tokio 原生运行时扩至 4 工作线程并以 Notify 替代取消轮询；精简高音质播放地址回退链路，减少无效降级请求。",
+          "requires": {
+            "contract": "kmp-sdk-v1",
+            "hostApi": {
+              "min": 1
+            },
+            "apiVersion": 1,
+            "features": []
+          },
+          "artifacts": [
+            {
+              "target": {
+                "platform": "windows",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.7/ncm-api-rs-windows-1.3.7.zip"
+            },
+            {
+              "target": {
+                "platform": "linux",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.7/ncm-api-rs-linux-1.3.7.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.7/ncm-api-rs-android-1.3.7.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "armv7"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.7/ncm-api-rs-android-1.3.7.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.7/ncm-api-rs-android-1.3.7.zip"
+            }
+          ]
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "kugou",
+      "publisher": "aurora-nasa-1",
+      "kind": "provider",
+      "name": "酷狗音乐",
+      "description": "基于 KMP SDK v1 重构的酷狗音乐原生音源，支持每日自动领概念 VIP、一起听、动态音质与 Native 会话。",
+      "homepage": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer",
+      "releases": [
+        {
+          "version": "0.4.1",
+          "channel": "stable",
+          "status": "active",
+          "changelog": "v0.4.1：修复登录 Cookie 为分号分隔字符串时无法创建一起听房间及每日自动领 VIP 鉴权失效的问题，兼容更多建房 roomid 字段格式与未进房状态识别，并补充建房默认 introduction 参数。",
+          "requires": {
+            "contract": "kmp-sdk-v1",
+            "hostApi": {
+              "min": 1
+            },
+            "apiVersion": 1,
+            "features": []
+          },
+          "artifacts": [
+            {
+              "target": {
+                "platform": "windows",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-windows-x86_64.zip"
+            },
+            {
+              "target": {
+                "platform": "linux",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-linux-x86_64.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-android.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "armv7"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-android.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-android.zip"
+            }
+          ]
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "cp.provider.spotify",
+      "publisher": "aurora-nasa-1",
+      "kind": "provider",
+      "name": "Spotify (librespot)",
+      "description": "基于 librespot 的 Spotify 原生音源，支持设备码扫码登录、SpClient 元数据解析、自定义开发者 App 搜索配额、相似推荐/电台/个人曲库与回环 WAV 播放；播放需要 Spotify Premium。",
+      "homepage": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer",
+      "releases": [
+        {
+          "version": "0.2.0",
+          "channel": "stable",
+          "status": "active",
+          "changelog": "v0.2.0: 曲目/专辑/艺人/歌单/用户资料与喜欢列表优先迁移至 SpClient 内部通道以大幅缓解 Web API 429 限流；新增进程级 TTL 缓存、请求合并与 Retry-After 冷却退避；设置项新增可选 web_client_id / web_client_secret 支持自定义 App 搜索配额；补齐相似艺人、相似歌曲、私人 FM、推荐曲目、用户资料/关注/喜欢列表/收藏专辑等共 26 项能力。",
+          "requires": {
+            "contract": "kmp-sdk-v1",
+            "hostApi": {
+              "min": 1
+            },
+            "apiVersion": 1,
+            "features": []
+          },
+          "artifacts": [
+            {
+              "target": {
+                "platform": "windows",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-windows-0.2.0.zip"
+            },
+            {
+              "target": {
+                "platform": "linux",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-linux-0.2.0.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-android-arm64-v8a-0.2.0.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "armv7"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-android-armeabi-v7a-0.2.0.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-android-x86_64-0.2.0.zip"
+            }
+          ]
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "apple-music-rs",
+      "publisher": "aurora-nasa-1",
+      "kind": "provider",
+      "name": "Apple Music (Rust)",
+      "description": "基于 KMP SDK v1 的 Apple Music 原生音源，支持搜索/详情/歌词/歌单/专辑/艺人、明文试听与 Widevine DRM 播放。",
+      "homepage": "https://github.com/Aurora-Nasa-1/AM-CPPlayer-Plugin",
+      "releases": [
+        {
+          "version": "1.0.1",
+          "channel": "stable",
+          "status": "active",
+          "changelog": "v1.0.1: 补充 media-user-token 获取与 Cookie 登录说明；修订平台包版本并同步下载校验信息。",
+          "requires": {
+            "contract": "kmp-sdk-v1",
+            "hostApi": {
+              "min": 1
+            },
+            "apiVersion": 1,
+            "features": []
+          },
+          "artifacts": [
+            {
+              "target": {
+                "platform": "windows",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/AM-CPPlayer-Plugin/releases/download/v1.0.3/apple-music-windows.zip"
+            },
+            {
+              "target": {
+                "platform": "linux",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/AM-CPPlayer-Plugin/releases/download/v1.0.3/apple-music-linux.zip"
+            },
+            {
+              "target": {
+                "platform": "macos",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/AM-CPPlayer-Plugin/releases/download/v1.0.3/apple-music-macos.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/AM-CPPlayer-Plugin/releases/download/v1.0.3/apple-music-android.zip"
+            }
+          ]
+        }
+      ],
+      "status": "active"
+    }
+  ]
+}
