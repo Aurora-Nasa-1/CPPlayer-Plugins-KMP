@@ -114,11 +114,11 @@
       "id": "cp.provider.spotify",
       "kind": "provider",
       "name": "Spotify (librespot)",
-      "version": "0.1.2",
-      "description": "基于 librespot 的 Spotify 原生音源，支持设备码扫码登录、目录检索、歌词与回环 WAV 播放；播放需要 Spotify Premium。",
+      "version": "0.2.0",
+      "description": "基于 librespot 的 Spotify 原生音源，支持设备码扫码登录、SpClient 元数据解析、自定义开发者 App 搜索配额、相似推荐/电台/个人曲库与回环 WAV 播放；播放需要 Spotify Premium。",
       "author": "Aurora-Nasa-1",
       "homepage": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer",
-      "changelog": "v0.1.2: 修复设备码扫码授权后宿主登录态校验失败；确认 Spotify 账号 ID 后才返回可保存的会话凭据。",
+      "changelog": "v0.2.0: 曲目/专辑/艺人/歌单/用户资料与喜欢列表优先迁移至 SpClient 内部通道以大幅缓解 Web API 429 限流；新增进程级 TTL 缓存、请求合并与 Retry-After 冷却退避；设置项新增可选 web_client_id / web_client_secret 支持自定义 App 搜索配额；补齐相似艺人、相似歌曲、私人 FM、推荐曲目、用户资料/关注/喜欢列表/收藏专辑等共 26 项能力。",
       "apiVersion": 1,
       "minHostApiVersion": 1,
       "artifacts": [
@@ -126,41 +126,41 @@
           "platform": "windows",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.1.2/cp-spotify-module-windows-0.1.2.zip",
-          "sha256": "14256b0d05f6623dcdc97734e909c0c89308c45a20c30d3a68e703b5d5cbae79",
-          "bytes": 4345990
+          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-windows-0.2.0.zip",
+          "sha256": "510122be74ffce052a5ea249a000ee4f48a4b6eefb362724645ec719b65d9c89",
+          "bytes": 5019876
         },
         {
           "platform": "linux",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.1.2/cp-spotify-module-linux-0.1.2.zip",
-          "sha256": "c18ba53a3222899a510d66138bcdecef7ff686cb14a4f433a3c8d93d56a33e0a",
-          "bytes": 5352936
+          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-linux-0.2.0.zip",
+          "sha256": "1e9565781338154e4df6a3a56fd0157eb8d3acba345fec01312c022e23b00d29",
+          "bytes": 6121458
         },
         {
           "platform": "android",
           "arch": "arm64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.1.2/cp-spotify-module-android-arm64-v8a-0.1.2.zip",
-          "sha256": "b99d85e27e88294e8389ebfac4a6c950cace77604dc95aa7f27af93967ffa9b1",
-          "bytes": 5342578
+          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-android-arm64-v8a-0.2.0.zip",
+          "sha256": "de27d40e2348d8dfcdabc675cf4947e86c008fe38b7d3041ace71d732eb800e6",
+          "bytes": 6122743
         },
         {
           "platform": "android",
           "arch": "armv7",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.1.2/cp-spotify-module-android-armeabi-v7a-0.1.2.zip",
-          "sha256": "cb702ba7326953e5cd3fce733f85233f8dd7b3673b7f77215c30f2b65b77f9a5",
-          "bytes": 4390013
+          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-android-armeabi-v7a-0.2.0.zip",
+          "sha256": "57ee07ea3914fcacb0d0d40b31406d2ddb9215721d26aed3b68e18ef5234f2f2",
+          "bytes": 5094344
         },
         {
           "platform": "android",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.1.2/cp-spotify-module-android-x86_64-0.1.2.zip",
-          "sha256": "3edc4eabff9d0faa215c18cdf35183915d694ab49d2d0aa6cce9e81fe00761a4",
-          "bytes": 5349561
+          "url": "https://github.com/Aurora-Nasa-1/Spotify-Premium-CPPlayer/releases/download/module-v0.2.0/cp-spotify-module-android-x86_64-0.2.0.zip",
+          "sha256": "36357a13a086ffd04003fd1e314df2c78cd696ae1d646320aeb109856d818b63",
+          "bytes": 6137957
         }
       ]
     },
