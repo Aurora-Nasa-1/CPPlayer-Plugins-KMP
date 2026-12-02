@@ -60,11 +60,11 @@
       "id": "kugou",
       "kind": "provider",
       "name": "酷狗音乐",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "基于 KMP SDK v1 重构的酷狗音乐原生音源，支持每日自动领概念 VIP、一起听、动态音质与 Native 会话。",
       "author": "Aurora-Nasa-1",
       "homepage": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer",
-      "changelog": "v0.4.0：新增每日自动领取概念版 VIP（含音源专属配置开关 auto_daily_vip、按日持久化去重与 accounts.signin 契约适配）以及一起听（众乐房建房/加入/校验/心跳/播放与队列同步）支持。",
+      "changelog": "v0.4.1：修复登录 Cookie 为分号分隔字符串时无法创建一起听房间及每日自动领 VIP 鉴权失效的问题，兼容更多建房 roomid 字段格式与未进房状态识别，并补充建房默认 introduction 参数。",
       "apiVersion": 1,
       "minHostApiVersion": 1,
       "artifacts": [
@@ -72,41 +72,41 @@
           "platform": "windows",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.0/kugou-music-rs-windows-x86_64.zip",
-          "sha256": "e52798339131cf9d7ed4f864d224bf96c3cc5b1ba0a335a528327bfe7b9777d4",
-          "bytes": 5560174
+          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-windows-x86_64.zip",
+          "sha256": "a46c1d56540a2b55db35e47da1699edbec23522d1eb754e8a89e6cde46d78027",
+          "bytes": 5831093
         },
         {
           "platform": "linux",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.0/kugou-music-rs-linux-x86_64.zip",
-          "sha256": "d43662555db7ea536c8a29b97ce54fde0099e06963e85df767dc335750a4cf84",
-          "bytes": 6039374
+          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-linux-x86_64.zip",
+          "sha256": "3ad2494a76ece15810bd7856f4aad4fafffb1b07a3ea6436926fa0107aaa43a6",
+          "bytes": 6057950
         },
         {
           "platform": "android",
           "arch": "arm64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.0/kugou-music-rs-android.zip",
-          "sha256": "d2a211f947a140160590338ab977b4a189ada6f7835f7b7745205c22a5b7f48f",
-          "bytes": 11602415
+          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-android.zip",
+          "sha256": "149bf58710a51e06bf622f0052eb4ac3c0b187dc5bf5e7abb710e36793282c08",
+          "bytes": 11503724
         },
         {
           "platform": "android",
           "arch": "armv7",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.0/kugou-music-rs-android.zip",
-          "sha256": "d2a211f947a140160590338ab977b4a189ada6f7835f7b7745205c22a5b7f48f",
-          "bytes": 11602415
+          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-android.zip",
+          "sha256": "149bf58710a51e06bf622f0052eb4ac3c0b187dc5bf5e7abb710e36793282c08",
+          "bytes": 11503724
         },
         {
           "platform": "android",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.0/kugou-music-rs-android.zip",
-          "sha256": "d2a211f947a140160590338ab977b4a189ada6f7835f7b7745205c22a5b7f48f",
-          "bytes": 11602415
+          "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.4.1/kugou-music-rs-android.zip",
+          "sha256": "149bf58710a51e06bf622f0052eb4ac3c0b187dc5bf5e7abb710e36793282c08",
+          "bytes": 11503724
         }
       ]
     },
