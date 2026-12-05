@@ -14,6 +14,111 @@
       "homepage": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti",
       "releases": [
         {
+          "version": "1.3.9",
+          "channel": "stable",
+          "status": "active",
+          "publishedAt": "2026-12-05T13:01:13Z",
+          "changelog": "chore(release): v1.3.9",
+          "requires": {
+            "contract": "kmp-sdk-v1",
+            "hostApi": {
+              "min": 1
+            },
+            "apiVersion": 1,
+            "features": []
+          },
+          "artifacts": [
+            {
+              "target": {
+                "platform": "windows",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-windows-1.3.9.zip"
+            },
+            {
+              "target": {
+                "platform": "linux",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-linux-1.3.9.zip"
+            },
+            {
+              "target": {
+                "platform": "macos",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-macos-1.3.9.zip"
+            },
+            {
+              "target": {
+                "platform": "macos",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-macos-1.3.9.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-android-1.3.9.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "armv7"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-android-1.3.9.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-android-1.3.9.zip"
+            }
+          ]
+        },
+        {
           "version": "1.3.8",
           "channel": "stable",
           "status": "active",
