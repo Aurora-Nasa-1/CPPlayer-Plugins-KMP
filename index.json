@@ -10,7 +10,7 @@
       "description": "基于 KMP SDK v1 重构的网易云原生音源，支持动态搜索与发布、私人 FM 模式、动态音质与 Native 会话。",
       "author": "Aurora-Nasa-1",
       "homepage": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti",
-      "changelog": "chore(release): v1.3.9",
+      "changelog": "v1.3.9：修复歌手详情页头像无法获取——歌手详情接口只返回 avatar/cover 字段，解析器此前仅读 picUrl/img1v1Url；同时把明文 http 头像地址统一升级为 HTTPS，避免 Android 端明文流量限制导致加载失败。",
       "apiVersion": 1,
       "minHostApiVersion": 1,
       "artifacts": [
