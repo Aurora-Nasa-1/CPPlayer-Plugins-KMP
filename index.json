@@ -6,11 +6,12 @@
       "id": "netease-cloudmusic-rs",
       "kind": "provider",
       "name": "NeteaseCloudMusicApi-RS",
-      "version": "1.3.9",
+      "version": "1.3.10",
       "description": "基于 KMP SDK v1 重构的网易云原生音源，支持动态搜索与发布、私人 FM 模式、动态音质与 Native 会话。",
       "author": "Aurora-Nasa-1",
       "homepage": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti",
-      "changelog": "v1.3.9：修复歌手详情页头像无法获取——歌手详情接口只返回 avatar/cover 字段，解析器此前仅读 picUrl/img1v1Url；同时把明文 http 头像地址统一升级为 HTTPS，避免 Android 端明文流量限制导致加载失败。",
+      "icon": "https://raw.githubusercontent.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/codex/netease-api-recovery/assets/icon.svg",
+      "changelog": "新增矢量 SVG 插件图标，适配宿主主题取色规范",
       "apiVersion": 1,
       "minHostApiVersion": 1,
       "artifacts": [
@@ -18,57 +19,57 @@
           "platform": "windows",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-windows-1.3.9.zip",
-          "sha256": "a6a692f75c8205c0dbcc6c763b6f06a8505c09d913db2f9478bb1237e706583e",
-          "bytes": 4279542
+          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.10/ncm-api-rs-windows-1.3.10.zip",
+          "sha256": "09513a2a338630dd437e74f20aad3472a4e8e5e340881e09a686b1acc609ad3b",
+          "bytes": 4280368
         },
         {
           "platform": "linux",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-linux-1.3.9.zip",
-          "sha256": "f0882e77439e9614fc75120b362842ddde8525ec3dadb5fa7c466eb8085f2842",
-          "bytes": 4739150
+          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.10/ncm-api-rs-linux-1.3.10.zip",
+          "sha256": "3391430765e2200705d8de8dd14f38d5fe8c7bddd0b28fc1286b9651bf4e4c8c",
+          "bytes": 4739975
         },
         {
           "platform": "macos",
           "arch": "arm64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-macos-1.3.9.zip",
-          "sha256": "f6e3df9ba71b2b65a01ae6f2250e5a6107d1766e521136a9b23187eb75d9cff3",
-          "bytes": 6210122
+          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.10/ncm-api-rs-macos-1.3.10.zip",
+          "sha256": "bd5bb7221f43f78ad4cd5bd6d6a11631dc4aed1d67ae0230bb1f0da41bc3bae5",
+          "bytes": 6210909
         },
         {
           "platform": "macos",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-macos-1.3.9.zip",
-          "sha256": "f6e3df9ba71b2b65a01ae6f2250e5a6107d1766e521136a9b23187eb75d9cff3",
-          "bytes": 6210122
+          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.10/ncm-api-rs-macos-1.3.10.zip",
+          "sha256": "bd5bb7221f43f78ad4cd5bd6d6a11631dc4aed1d67ae0230bb1f0da41bc3bae5",
+          "bytes": 6210909
         },
         {
           "platform": "android",
           "arch": "arm64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-android-1.3.9.zip",
-          "sha256": "08e593d8440134da5338a5b21a3ad67ed180901fc00114f34fdcaf23e3fdaf78",
-          "bytes": 8627973
+          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.10/ncm-api-rs-android-1.3.10.zip",
+          "sha256": "d4ca60abeb6cc1b92291f644a96920e9666debaa63d29e6f305d29c6be6f4c8a",
+          "bytes": 8629202
         },
         {
           "platform": "android",
           "arch": "armv7",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-android-1.3.9.zip",
-          "sha256": "08e593d8440134da5338a5b21a3ad67ed180901fc00114f34fdcaf23e3fdaf78",
-          "bytes": 8627973
+          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.10/ncm-api-rs-android-1.3.10.zip",
+          "sha256": "d4ca60abeb6cc1b92291f644a96920e9666debaa63d29e6f305d29c6be6f4c8a",
+          "bytes": 8629202
         },
         {
           "platform": "android",
           "arch": "x64",
           "runtime": "native",
-          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.9/ncm-api-rs-android-1.3.9.zip",
-          "sha256": "08e593d8440134da5338a5b21a3ad67ed180901fc00114f34fdcaf23e3fdaf78",
-          "bytes": 8627973
+          "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.10/ncm-api-rs-android-1.3.10.zip",
+          "sha256": "d4ca60abeb6cc1b92291f644a96920e9666debaa63d29e6f305d29c6be6f4c8a",
+          "bytes": 8629202
         }
       ]
     },
