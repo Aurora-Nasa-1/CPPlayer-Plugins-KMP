@@ -629,6 +629,146 @@
       "homepage": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer",
       "releases": [
         {
+          "version": "0.5.1",
+          "channel": "stable",
+          "status": "active",
+          "publishedAt": "2026-12-19T11:02:07Z",
+          "changelog": "新增矢量 SVG 插件图标（assets/icon.svg），支持宿主背景动态取色（var(--cp-primary) / var(--cp-on-primary)）。",
+          "requires": {
+            "contract": "kmp-sdk-v1",
+            "hostApi": {
+              "min": 1
+            },
+            "apiVersion": 1,
+            "features": []
+          },
+          "artifacts": [
+            {
+              "target": {
+                "platform": "windows",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.5.1/kugou-music-rs-windows-x86_64.zip",
+              "sha256": "cbe87e172bb49abc7d9dff182e1a54e2f4af6a0ccfdfc37ac38d494e10611cec"
+            },
+            {
+              "target": {
+                "platform": "windows",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.5.1/kugou-music-rs-windows-aarch64.zip",
+              "sha256": "f695cf78cf965ad4a931f518922f9376f6615d3fc57b7ec89ec69028b8368133"
+            },
+            {
+              "target": {
+                "platform": "linux",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.5.1/kugou-music-rs-linux-x86_64.zip",
+              "sha256": "d79332a67df694bdaa45c79514efb91c3b1b5c6d410139895f0b3f957a517931"
+            },
+            {
+              "target": {
+                "platform": "linux",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.5.1/kugou-music-rs-linux-aarch64.zip",
+              "sha256": "2c45b4a9fb1427bfc1e64c07e9dc6f05e82809d21e507c8f7f7546d16052aac1"
+            },
+            {
+              "target": {
+                "platform": "macos",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.5.1/kugou-music-rs-macos-x86_64.zip",
+              "sha256": "ad7cb5186d875dc26c9f6c06a2c60c4c86282e2492f1e82424d673f2422bbdaa"
+            },
+            {
+              "target": {
+                "platform": "macos",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.5.1/kugou-music-rs-macos-aarch64.zip",
+              "sha256": "dda79fcf8c6bcdea6bc53995c6ae1dc7ab2f3bd6692eb8cd14158c5125c805ae"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.5.1/kugou-music-rs-android.zip",
+              "sha256": "b125006380eebb2594031367746c0cc67bebe61b7af0f21ac1ded06f4cd68920"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "armv7"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.5.1/kugou-music-rs-android.zip",
+              "sha256": "b125006380eebb2594031367746c0cc67bebe61b7af0f21ac1ded06f4cd68920"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/releases/download/v0.5.1/kugou-music-rs-android.zip",
+              "sha256": "b125006380eebb2594031367746c0cc67bebe61b7af0f21ac1ded06f4cd68920"
+            }
+          ]
+        },
+        {
           "version": "0.5.0",
           "channel": "stable",
           "status": "active",
@@ -987,7 +1127,8 @@
           ]
         }
       ],
-      "status": "active"
+      "status": "active",
+      "icon": "https://raw.githubusercontent.com/Aurora-Nasa-1/kugouMusic-api-cpplayer/master/assets/icon.svg"
     },
     {
       "id": "cp.provider.spotify",
