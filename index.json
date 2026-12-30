@@ -226,6 +226,28 @@
       "minHostApiVersion": 1,
       "kind": "provider",
       "changelog": "v1.0.1: 补充 media-user-token 获取与 Cookie 登录说明；修订平台包版本并同步下载校验信息。"
+    },
+    {
+      "id": "huawei-music",
+      "kind": "provider",
+      "name": "华为音乐",
+      "version": "0.1.0",
+      "description": "华为音乐音源：歌曲/歌单/专辑/歌手搜索、歌词与四档音质取链",
+      "author": "wfaaaaaaa",
+      "homepage": "https://github.com/WFaaaaaaa/yaoyaolingxian",
+      "changelog": "华为音乐音源插件首版：歌曲/歌单/专辑/歌手搜索与详情、歌词、四档音质取链（会员完整播放需登录华为账号）",
+      "apiVersion": 1,
+      "minHostApiVersion": 1,
+      "artifacts": [
+        {
+          "platform": "any",
+          "arch": "any",
+          "runtime": "js",
+          "url": "https://github.com/WFaaaaaaa/yaoyaolingxian/releases/download/v0.1.0/huawei-music-0.1.0.zip",
+          "sha256": "3c7f347a7b10e293c974d5dbeb7711f232ea33f7ee08c9208e9cb9cc031c5ff3",
+          "bytes": 5776
+        }
+      ]
     }
   ]
 }
