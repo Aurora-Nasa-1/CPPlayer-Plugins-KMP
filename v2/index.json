@@ -1646,6 +1646,43 @@
         }
       ],
       "status": "active"
+    },
+    {
+      "id": "huawei-music",
+      "publisher": "wfaaaaaaa",
+      "kind": "provider",
+      "name": "华为音乐",
+      "description": "华为音乐音源：歌曲/歌单/专辑/歌手搜索、歌词与四档音质取链",
+      "releases": [
+        {
+          "version": "0.1.0",
+          "channel": "stable",
+          "status": "active",
+          "publishedAt": "2026-12-30T11:13:08Z",
+          "changelog": "华为音乐音源插件首版：歌曲/歌单/专辑/歌手搜索与详情、歌词、四档音质取链（会员完整播放需登录华为账号）",
+          "requires": {
+            "contract": "kmp-sdk-v1",
+            "hostApi": {
+              "min": 1
+            },
+            "apiVersion": 1,
+            "features": []
+          },
+          "artifacts": [
+            {
+              "target": {
+                "platform": "any",
+                "arch": "any"
+              },
+              "runtime": "js",
+              "priority": 0,
+              "url": "https://github.com/WFaaaaaaa/yaoyaolingxian/releases/download/v0.1.0/huawei-music-0.1.0.zip"
+            }
+          ]
+        }
+      ],
+      "homepage": "https://github.com/WFaaaaaaa/yaoyaolingxian",
+      "status": "active"
     }
   ]
 }
