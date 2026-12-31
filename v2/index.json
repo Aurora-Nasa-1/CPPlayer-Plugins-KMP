@@ -14,6 +14,111 @@
       "homepage": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti",
       "releases": [
         {
+          "version": "1.3.15",
+          "channel": "stable",
+          "status": "active",
+          "publishedAt": "2026-12-31T05:17:03Z",
+          "changelog": "v1.3.15\n\n- 适配 kmp-sdk-v1 契约修订 5（新增 qr.scan / qr.confirm / qr.cancel 与 webviewLogin.qrAuthorizeUrlPrefixes）\n- 同步上游 MFC-Creations/NeteaseCloudMusicApi v4.42.1 修复：register_anonimous 改用 URL-safe Base64（保留 =）与 eapi\n- 同步上游新接口：device_list、device_kickoff、captcha_safe_sent、captcha_sent_v1\n- 声明 webviewLogin 规则及受信任确认页前缀白名单（music.163.com/login、st.music.163.com/encrypt-pages）\n- 注：contractRevision=5，宿主需支持修订 5 才可安装",
+          "requires": {
+            "contract": "kmp-sdk-v1",
+            "hostApi": {
+              "min": 1
+            },
+            "apiVersion": 1,
+            "features": []
+          },
+          "artifacts": [
+            {
+              "target": {
+                "platform": "windows",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.15/ncm-api-rs-windows-1.3.15.zip"
+            },
+            {
+              "target": {
+                "platform": "linux",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.15/ncm-api-rs-linux-1.3.15.zip"
+            },
+            {
+              "target": {
+                "platform": "macos",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.15/ncm-api-rs-macos-1.3.15.zip"
+            },
+            {
+              "target": {
+                "platform": "macos",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni",
+                "c-abi-v1"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.15/ncm-api-rs-macos-1.3.15.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "arm64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.15/ncm-api-rs-android-1.3.15.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "armv7"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.15/ncm-api-rs-android-1.3.15.zip"
+            },
+            {
+              "target": {
+                "platform": "android",
+                "arch": "x64"
+              },
+              "runtime": "native",
+              "nativeExports": [
+                "jni"
+              ],
+              "priority": 0,
+              "url": "https://github.com/Aurora-Nasa-1/3rd-CPPlayer-netcloudMusic-Muti/releases/download/v1.3.15/ncm-api-rs-android-1.3.15.zip"
+            }
+          ]
+        },
+        {
           "version": "1.3.14",
           "channel": "stable",
           "status": "active",
